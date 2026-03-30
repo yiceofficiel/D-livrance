@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apôtre Ausias NANGBEME — Révélation, Délivrance & Restauration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #38bdf8;
+  --sky-deep: #0ea5e9;
+  --sky-glow: #7dd3fc;
+  --gold: #f59e0b;
+  --gold-light: #fde68a;
+  --lime: #a3e635;
+  --lime-soft: #d9f99d;
+  --white: #f8fafc;
+  --dark: #0c1a2e;
+  --dark2: #0f2d4a;
+  --text: #e2f0ff;
+  --muted: #94c4e0;
+  --shadow: 0 8px 40px rgba(14,165,233,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATED WATER BACKGROUND
+═══════════════════════════════════════ */
+.water-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #071528 0%, #0a1f3c 40%, #0d2b50 100%);
+  overflow: hidden;
+}
+.water-bg::before, .water-bg::after {
+  content: '';
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: -100%;
+  left: -100%;
+  background: radial-gradient(ellipse at center, rgba(56,189,248,0.08) 0%, transparent 60%);
+  animation: waterDrift 18s ease-in-out infinite alternate;
+}
+.water-bg::after {
+  background: radial-gradient(ellipse at 30% 70%, rgba(14,165,233,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 30%, rgba(125,211,252,0.04) 0%, transparent 50%);
+  animation: waterDrift2 25s ease-in-out infinite alternate;
+}
+@keyframes waterDrift {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(3%,5%) scale(1.05); }
+}
+@keyframes waterDrift2 {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(-3%,-3%) rotate(2deg); }
+}
+
+.wave-layer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 180px;
+  z-index: 1;
+  opacity: 0.12;
+}
+.wave1 {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180'%3E%3Cpath fill='%2338bdf8' d='M0,80 C240,140 480,20 720,80 C960,140 1200,20 1440,80 L1440,180 L0,180Z'/%3E%3C/svg%3E") repeat-x bottom;
+  animation: waveMoveL 12s linear infinite;
+}
+.wave2 {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180'%3E%3Cpath fill='%230ea5e9' d='M0,100 C360,40 720,160 1080,100 C1260,70 1380,120 1440,100 L1440,180 L0,180Z'/%3E%3C/svg%3E") repeat-x bottom;
+  animation: waveMoveR 18s linear infinite reverse;
+  opacity: 0.08;
+}
+@keyframes waveMoveL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes waveMoveR { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
+/* ═══════════════════════════════════════
+   PARTICLES
+═══════════════════════════════════════ */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--sky-glow);
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════
+   MAIN CONTENT WRAPPER
+═══════════════════════════════════════ */
+.content {
+  position: relative;
+  z-index: 10;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 120px;
+}
+
+/* ═══════════════════════════════════════
+   HEADER / HERO
+═══════════════════════════════════════ */
+.hero {
+  text-align: center;
+  padding: 60px 24px 48px;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(14,165,233,0.1));
+  border: 1px solid rgba(56,189,248,0.4);
+  color: var(--sky-glow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.3); }
+  50% { box-shadow: 0 0 0 12px rgba(56,189,248,0); }
+}
+
+.hero-photo {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--sky);
+  margin: 0 auto 20px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 0 0 8px rgba(56,189,248,0.1), 0 0 40px rgba(56,189,248,0.3);
+  background: linear-gradient(135deg, #1e4a6e, #0c2d4a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.hero-avatar {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--sky);
+  margin: 0 auto 20px;
+  box-shadow: 0 0 0 8px rgba(56,189,248,0.1), 0 0 40px rgba(56,189,248,0.3);
+  background: linear-gradient(135deg, #1e4a6e, #0c2d4a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+
+.hero-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--sky);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.hero-headline {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff, var(--sky-glow), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.hero-problem {
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 18px;
+  margin: 20px 0 28px;
+  text-align: left;
+}
+.hero-problem p {
+  font-size: 14px;
+  color: #fde68a;
+  line-height: 1.7;
+  margin-bottom: 4px;
+}
+.hero-problem p::before { content: '⚠ '; }
+
+.urgency-bar {
+  background: linear-gradient(90deg, rgba(245,158,11,0.15), rgba(245,158,11,0.08));
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.urgency-bar .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: blink 1s ease infinite;
+  flex-shrink: 0;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.urgency-bar span { font-size: 13px; color: var(--gold-light); font-weight: 700; }
+
+/* ═══════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════ */
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.3px;
+}
+.btn-wa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.btn-wa:hover::before { transform: translateX(100%); }
+.btn-wa:hover { transform: translateY(-2px); }
+.btn-wa:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(34,197,94,0.35), 0 0 0 1px rgba(34,197,94,0.2);
+}
+.btn-primary:hover { box-shadow: 0 12px 40px rgba(34,197,94,0.5); }
+
+.btn-sky {
+  background: linear-gradient(135deg, var(--sky-deep), #0284c7);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(14,165,233,0.35);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(245,158,11,0.35);
+}
+
+.btn-lime {
+  background: linear-gradient(135deg, #84cc16, #65a30d);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(132,204,22,0.35);
+}
+
+.wa-icon { font-size: 20px; }
+
+/* FLOATING WA BUTTON */
+.float-wa {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 999;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 4px 20px rgba(34,197,94,0.5), 0 0 0 0 rgba(34,197,94,0.4);
+  text-decoration: none;
+  animation: floatPulse 2.5s ease-in-out infinite;
+}
+@keyframes floatPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(34,197,94,0.5), 0 0 0 0 rgba(34,197,94,0.4); }
+  50% { box-shadow: 0 4px 20px rgba(34,197,94,0.5), 0 0 0 16px rgba(34,197,94,0); }
+}
+
+/* ═══════════════════════════════════════
+   SECTION STYLES
+═══════════════════════════════════════ */
+.section {
+  padding: 40px 20px;
+  position: relative;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 16px;
+  color: var(--sky-glow);
+  text-align: center;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+.section-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 28px;
+  justify-content: center;
+}
+.divider::before, .divider::after {
+  content: '';
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,0.4));
+}
+.divider::after { background: linear-gradient(90deg, rgba(56,189,248,0.4), transparent); }
+.divider span { font-size: 18px; }
+
+/* ═══════════════════════════════════════
+   CONSULTATION CARDS
+═══════════════════════════════════════ */
+.consult-card {
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(56,189,248,0.15);
+  background: linear-gradient(135deg, rgba(14,42,70,0.8), rgba(10,31,60,0.9));
+  backdrop-filter: blur(10px);
+}
+.consult-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.card-silver::before { background: linear-gradient(90deg, var(--sky), var(--sky-glow)); }
+.card-gold::before { background: linear-gradient(90deg, var(--gold), #fcd34d); }
+.card-diamond::before { background: linear-gradient(90deg, #a78bfa, #c4b5fd, var(--sky)); }
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+.badge-silver { background: rgba(56,189,248,0.15); color: var(--sky-glow); border: 1px solid rgba(56,189,248,0.3); }
+.badge-gold { background: rgba(245,158,11,0.15); color: var(--gold-light); border: 1px solid rgba(245,158,11,0.3); }
+.badge-diamond { background: rgba(167,139,250,0.15); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.3); }
+
+.card-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.card-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+}
+
+.card-problems {
+  list-style: none;
+  margin-bottom: 18px;
+}
+.card-problems li {
+  font-size: 13px;
+  color: var(--text);
+  padding: 4px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.card-problems li::before { content: '✦'; color: var(--sky); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+.card-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.price-label { font-size: 12px; color: var(--muted); }
+.price-amount { font-family: 'Cinzel Decorative', serif; font-size: 18px; color: var(--gold-light); font-weight: 900; }
+
+/* ═══════════════════════════════════════
+   SHOP / BOUTIQUE
+═══════════════════════════════════════ */
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.shop-item {
+  border-radius: 16px;
+  padding: 18px 14px;
+  background: linear-gradient(135deg, rgba(14,42,70,0.8), rgba(10,31,60,0.9));
+  border: 1px solid rgba(56,189,248,0.12);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.shop-item-icon { font-size: 36px; margin-bottom: 8px; display: block; }
+.shop-item-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 11px;
+  color: var(--sky-glow);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.shop-item-desc { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+.shop-item-price { font-size: 13px; color: var(--gold-light); font-weight: 800; }
+
+/* ═══════════════════════════════════════
+   CURE D'ÂME
+═══════════════════════════════════════ */
+.cure-section {
+  background: linear-gradient(135deg, rgba(163,230,53,0.05), rgba(16,77,22,0.08));
+  border: 1px solid rgba(163,230,53,0.15);
+  border-radius: 24px;
+  padding: 28px 22px;
+  margin: 0 0 20px;
+}
+.cure-step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #1a3305;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(163,230,53,0.3);
+}
+.step-content h4 { font-size: 14px; color: var(--lime-soft); font-weight: 800; margin-bottom: 4px; }
+.step-content p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.cure-results {
+  background: rgba(163,230,53,0.06);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 20px;
+}
+.cure-results h4 { font-size: 13px; color: var(--lime); font-weight: 800; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.result-item { font-size: 13px; color: var(--text); padding: 3px 0; }
+.result-item::before { content: '🌿 '; }
+
+/* ═══════════════════════════════════════
+   PAYMENT
+═══════════════════════════════════════ */
+.payment-box {
+  background: linear-gradient(135deg, rgba(14,42,70,0.8), rgba(10,31,60,0.9));
+  border: 1px solid rgba(56,189,248,0.15);
+  border-radius: 20px;
+  padding: 24px;
+}
+.payment-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.payment-method {
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.mtn { background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(255,204,0,0.08)); border-color: rgba(255,204,0,0.3); }
+.moov { background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(56,189,248,0.08)); }
+.payment-logo { font-size: 28px; display: block; margin-bottom: 6px; }
+.payment-name { font-size: 12px; font-weight: 800; color: var(--text); }
+.payment-steps { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.payment-steps li { list-style: none; padding: 4px 0; }
+.payment-steps li::before { content: '→ '; color: var(--sky); }
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testimonials-section { background: transparent; }
+
+.testi-card {
+  background: linear-gradient(135deg, rgba(14,42,70,0.7), rgba(10,31,60,0.85));
+  border: 1px solid rgba(56,189,248,0.12);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.testi-card::before {
+  content: '"';
+  position: absolute;
+  top: 10px; right: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 60px;
+  color: rgba(56,189,248,0.15);
+  line-height: 1;
+}
+
+.testi-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--sky);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  background: linear-gradient(135deg, #1e4a6e, #0c2d4a);
+  flex-shrink: 0;
+}
+.testi-name { font-size: 14px; font-weight: 800; color: var(--text); }
+.testi-location { font-size: 11px; color: var(--muted); }
+.testi-flag { font-size: 14px; }
+
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #c8dff0;
+  line-height: 1.7;
+}
+
+.testi-stars { color: var(--gold); font-size: 13px; margin-top: 10px; }
+
+/* Load more */
+.testi-hidden { display: none; }
+.load-more-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.25);
+  border-radius: 14px;
+  color: var(--sky-glow);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 8px;
+  transition: background 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.load-more-btn:hover { background: rgba(56,189,248,0.18); }
+
+/* ═══════════════════════════════════════
+   STATS BANNER
+═══════════════════════════════════════ */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.stat-box {
+  background: linear-gradient(135deg, rgba(14,42,70,0.7), rgba(10,31,60,0.8));
+  border: 1px solid rgba(56,189,248,0.12);
+  border-radius: 16px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 20px;
+  color: var(--sky);
+  display: block;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 10px; color: var(--muted); letter-spacing: 0.5px; }
+
+/* ═══════════════════════════════════════
+   WHATSAPP MESSAGES SECTION
+═══════════════════════════════════════ */
+.messages-section {
+  background: linear-gradient(135deg, rgba(34,197,94,0.05), rgba(21,128,61,0.05));
+  border: 1px solid rgba(34,197,94,0.12);
+  border-radius: 20px;
+  padding: 22px;
+}
+.msg-card {
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(34,197,94,0.04));
+  border-left: 3px solid rgba(34,197,94,0.5);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.msg-type { font-size: 10px; color: #86efac; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.msg-text { font-size: 13px; color: var(--text); line-height: 1.6; font-style: italic; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.footer {
+  text-align: center;
+  padding: 40px 20px 30px;
+  border-top: 1px solid rgba(56,189,248,0.1);
+}
+.footer-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 13px;
+  color: var(--sky);
+  margin-bottom: 8px;
+}
+.footer-slogan {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.footer-contacts a {
+  color: var(--sky-glow);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ═══════════════════════════════════════
+   NAV TABS (sticky)
+═══════════════════════════════════════ */
+.nav-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,21,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56,189,248,0.1);
+  padding: 0 4px;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'Nunito', sans-serif;
+}
+.nav-tab.active, .nav-tab:hover {
+  color: var(--sky);
+  border-bottom-color: var(--sky);
+}
+
+/* ═══════════════════════════════════════
+   PROMISE SECTION
+═══════════════════════════════════════ */
+.promise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.promise-item {
+  background: linear-gradient(135deg, rgba(14,42,70,0.7), rgba(10,31,60,0.8));
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  border: 1px solid rgba(56,189,248,0.1);
+}
+.promise-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+.promise-text { font-size: 12px; color: var(--text); line-height: 1.5; font-weight: 700; }
+
+/* ═══════════════════════════════════════
+   SECTION BACKGROUNDS
+═══════════════════════════════════════ */
+.bg-teal { background: linear-gradient(180deg, transparent, rgba(13,45,80,0.3), transparent); }
+.bg-lime-section { background: linear-gradient(180deg, transparent, rgba(132,204,22,0.04), transparent); }
+
+/* highlight box */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05));
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 20px 0;
+  text-align: center;
+}
+.highlight-box h3 { font-family: 'Cinzel Decorative', serif; font-size: 14px; color: var(--gold-light); margin-bottom: 6px; }
+.highlight-box p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE HELPERS
+═══════════════════════════════════════ */
+@media (max-width: 380px) {
+  .hero-headline { font-size: 19px; }
+  .shop-grid { grid-template-columns: 1fr 1fr; }
+  .promise-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="water-bg"></div>
+<div class="wave-layer wave1"></div>
+<div class="wave-layer wave2"></div>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20j'ai%20besoin%20de%20votre%20aide%20spirituelle%20urgente" class="float-wa" target="_blank" title="Contact WhatsApp">💬</a>
+
+<!-- NAVIGATION -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="scrollTo('#accueil')">🏠 Accueil</button>
+  <button class="nav-tab" onclick="scrollTo('#consultations')">🙏 Consultations</button>
+  <button class="nav-tab" onclick="scrollTo('#boutique')">✨ Boutique</button>
+  <button class="nav-tab" onclick="scrollTo('#cure')">🌿 Cure d'Âme</button>
+  <button class="nav-tab" onclick="scrollTo('#temoignages')">🌟 Témoignages</button>
+  <button class="nav-tab" onclick="scrollTo('#paiement')">💳 Paiement</button>
+</nav>
+
+<!-- ═══════ MAIN CONTENT ═══════ -->
+<div class="content">
+
+  <!-- ═══════ SECTION 1 : HERO ═══════ -->
+  <section class="hero" id="accueil">
+    <span class="hero-badge">✦ Ministère de Délivrance & Restauration ✦</span>
+    <div class="hero-avatar">🙏</div>
+    <div class="hero-name">Apôtre Ausias NANGBEME</div>
+    <div class="hero-title">Serviteur de Dieu · Prophète des Nations · Homme de Puissance</div>
+
+    <h1 class="hero-headline">
+      Ton Blocage a un Nom.<br>Ta Délivrance Commence Ici.
+    </h1>
+
+    <p class="hero-sub">
+      "Si quelque chose dans ta vie ne bouge plus depuis des années... ce n'est pas le hasard. C'est une guerre invisible — et elle se gagne."
+    </p>
+
+    <div class="hero-problem">
+      <p>Tu travailles dur mais rien n'aboutit jamais ?</p>
+      <p>Ta famille connaît des ruptures, des maladies étranges ?</p>
+      <p>Des rêves troublants, des nuits agitées, des échecs répétés ?</p>
+      <p>Ton mariage tarde, ta carrière piétine, l'argent fuit ?</p>
+      <p>Tu sens une présence lourde autour de toi ?</p>
+    </div>
+
+    <div class="urgency-bar">
+      <div class="dot"></div>
+      <span>⚡ 3 places disponibles cette semaine — Ne laisse pas passer ta délivrance</span>
+    </div>
+
+    <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%20Ausias%2C%20je%20souffre%20et%20j'ai%20besoin%20de%20votre%20intercession%20urgente.%20Je%20veux%20une%20consultation." class="btn-wa btn-primary" target="_blank">
+      <span class="wa-icon">💬</span>
+      Contacter l'Apôtre Maintenant
+    </a>
+  </section>
+
+  <!-- STATS -->
+  <section class="section">
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-num">5 000+</span>
+        <span class="stat-label">Vies Transformées</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Pays Touchés</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Ans de Ministère</span>
+      </div>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise-item">
+        <span class="promise-icon">🔓</span>
+        <div class="promise-text">Déblocage Spirituel Complet</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">⚔️</span>
+        <div class="promise-text">Rupture des Envoûtements</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">🌊</span>
+        <div class="promise-text">Purification & Nettoyage</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">👑</span>
+        <div class="promise-text">Restauration de Destinée</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">💍</span>
+        <div class="promise-text">Bénédiction Matrimoniale</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">🌟</span>
+        <div class="promise-text">Élévation & Prospérité</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 2 : CONSULTATIONS ═══════ -->
+  <section class="section bg-teal" id="consultations">
+    <div class="section-title">Consultations Spirituelles</div>
+    <div class="divider"><span>✦</span></div>
+    <p class="section-sub">"Chaque consultation est une porte de délivrance ouverte par Dieu"</p>
+
+    <!-- Consultation 1 -->
+    <div class="consult-card card-silver">
+      <span class="card-emoji">🔍</span>
+      <div class="card-badge badge-silver">✦ Niveau 1 · Fondation</div>
+      <h3 class="card-title">Consultation de Révélation — "La Lumière sur Ta Vie"</h3>
+      <p class="card-desc">
+        Tu n'arrives pas à comprendre pourquoi ta vie ne décolle pas. L'Apôtre Ausias, sous la révélation du Saint-Esprit, sonde les profondeurs de ta situation et t'apporte des réponses que seul Dieu peut donner.
+      </p>
+      <ul class="card-problems">
+        <li>Stagnation inexplicable malgré les efforts</li>
+        <li>Série d'échecs répétés au travail ou en affaires</li>
+        <li>Sentiment d'être maudit ou enfermé</li>
+        <li>Rêves perturbants et visions troublantes</li>
+        <li>Incapacité à avancer dans le mariage</li>
+        <li>Confusion sur ta destinée et ta mission de vie</li>
+      </ul>
+      <div class="card-price">
+        <div>
+          <div class="price-label">Consultation Révélation</div>
+          <div style="font-size:11px;color:var(--muted);">Via WhatsApp / Téléphone</div>
+        </div>
+        <div class="price-amount">5 000 FCFA</div>
+      </div>
+      <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20la%20Consultation%20de%20R%C3%A9v%C3%A9lation.%20Ma%20situation%20%3A%20" class="btn-wa btn-sky" target="_blank">
+        <span class="wa-icon">💬</span> Réserver cette Consultation
+      </a>
+    </div>
+
+    <!-- Consultation 2 -->
+    <div class="consult-card card-gold">
+      <span class="card-emoji">⚔️</span>
+      <div class="card-badge badge-gold">✦ Niveau 2 · Combat</div>
+      <h3 class="card-title">Consultation de Délivrance — "Briser les Chaînes"</h3>
+      <p class="card-desc">
+        Certains liens ne se brisent pas par la simple prière. L'Apôtre Ausias entre en intercession profonde pour identifier et détruire les liens, pactes et envoûtements qui paralysent ta vie. Une consultation de guerre spirituelle intense.
+      </p>
+      <ul class="card-problems">
+        <li>Envoûtements, maraboutage, attaques sorcières</li>
+        <li>Maladies mystérieuses sans diagnostic médical</li>
+        <li>Ruptures sentimentales et familiales répétées</li>
+        <li>Stérilité spirituelle ou physique inexpliquée</li>
+        <li>Esprits familiers, hantises, cauchemars violents</li>
+        <li>Liens ancestraux — malédictions de famille</li>
+      </ul>
+      <div class="card-price">
+        <div>
+          <div class="price-label">Consultation Délivrance</div>
+          <div style="font-size:11px;color:var(--muted);">Session intense + Prières de guerre</div>
+        </div>
+        <div class="price-amount">15 000 FCFA</div>
+      </div>
+      <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20la%20Consultation%20de%20D%C3%A9livrance.%20Je%20vis%20%3A%20" class="btn-wa btn-gold" target="_blank">
+        <span class="wa-icon">💬</span> Réserver cette Consultation
+      </a>
+    </div>
+
+    <!-- Consultation 3 -->
+    <div class="consult-card card-diamond">
+      <span class="card-emoji">👑</span>
+      <div class="card-badge badge-diamond">✦ Niveau 3 · Royauté</div>
+      <h3 class="card-title">Consultation de Restauration Totale — "La Reconquête de Ta Gloire"</h3>
+      <p class="card-desc">
+        La consultation suprême. Pour ceux dont la vie a été entièrement dévastée et qui ont besoin d'une reconstruction profonde, totale et permanente. L'Apôtre intercède pendant plusieurs jours pour toi avec des séances de prières intenses. Ta destinée sera reconnectée à son origine divine.
+      </p>
+      <ul class="card-problems">
+        <li>Destruction complète dans tous les domaines</li>
+        <li>Exil spirituel prolongé — vie en cendres</li>
+        <li>Pactes avec les ténèbres à briser définitivement</li>
+        <li>Restauration d'héritage, de terres, de biens volés</li>
+        <li>Restauration matrimoniale (divorce, abandon)</li>
+        <li>Reconnexion à la destinée et à la prospérité divine</li>
+      </ul>
+      <div class="card-price">
+        <div>
+          <div class="price-label">Restauration Totale</div>
+          <div style="font-size:11px;color:var(--muted);">Programme complet multi-séances</div>
+        </div>
+        <div class="price-amount">35 000 FCFA</div>
+      </div>
+      <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20la%20Consultation%20de%20Restauration%20Totale.%20Ma%20vie%20a%20besoin%20d'une%20reconstruction%20compl%C3%A8te." class="btn-wa btn-sky" target="_blank">
+        <span class="wa-icon">💬</span> Réserver cette Consultation
+      </a>
+    </div>
+
+    <div class="highlight-box">
+      <h3>⚡ Places Très Limitées</h3>
+      <p>L'Apôtre ne peut recevoir qu'un nombre limité de cas par semaine pour assurer une attention spirituelle totale à chaque personne. Ne tarde pas.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ SECTION 3 : BOUTIQUE ═══════ -->
+  <section class="section" id="boutique">
+    <div class="section-title">Boutique Spirituelle Sacrée</div>
+    <div class="divider"><span>🕯️</span></div>
+    <p class="section-sub">"Chaque produit est prié et consacré avant de te parvenir"</p>
+
+    <div class="shop-grid">
+      <div class="shop-item">
+        <span class="shop-item-icon">🌿</span>
+        <div class="shop-item-name">Huile "Onction d'Élie"</div>
+        <div class="shop-item-desc">Huile d'oint pour casser les blocages, consacrée en jeûne et prière. Utilisée pour l'onction quotidienne.</div>
+        <div class="shop-item-price">3 500 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20l'Huile%20Onction%20d'Élie" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">🕯️</span>
+        <div class="shop-item-name">Bougie "Feu de l'Aurore"</div>
+        <div class="shop-item-desc">Bougie bénie pour attirer la lumière divine et chasser les ténèbres. Allumée pendant la prière du matin.</div>
+        <div class="shop-item-price">2 500 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20la%20Bougie%20Feu%20de%20l'Aurore" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">📿</span>
+        <div class="shop-item-name">Bracelet "Armure de Lumière"</div>
+        <div class="shop-item-desc">Bracelet consacré pour la protection permanente. Neutralise les attaques invisibles portées contre toi.</div>
+        <div class="shop-item-price">4 000 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20le%20Bracelet%20Armure%20de%20Lumière" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">💨</span>
+        <div class="shop-item-name">Encens "Nuée Sainte"</div>
+        <div class="shop-item-desc">Encens de purification pour nettoyer ta maison, ton lieu de travail et créer une atmosphère de paix divine.</div>
+        <div class="shop-item-price">2 000 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20l'Encens%20Nuée%20Sainte" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">🫙</span>
+        <div class="shop-item-name">Huile "Pluie de Grâce"</div>
+        <div class="shop-item-desc">Mélange sacré pour la prospérité et le déblocage financier. Oindre portefeuille, maison et corps.</div>
+        <div class="shop-item-price">4 500 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20l'Huile%20Pluie%20de%20Grâce" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">🔴</span>
+        <div class="shop-item-name">Bougie "Sang de la Alliance"</div>
+        <div class="shop-item-desc">Puissante bougie de restauration matrimoniale et de retour affectif. Consacrée en prière de 3 jours.</div>
+        <div class="shop-item-price">3 000 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20la%20Bougie%20Sang%20de%20l'Alliance" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">✉️</span>
+        <div class="shop-item-name">Sel "Fondation de Paix"</div>
+        <div class="shop-item-desc">Sel consacré pour purifier l'entrée de ta maison et bloquer toute intrusion maléfique dans ton foyer.</div>
+        <div class="shop-item-price">1 500 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20le%20Sel%20Fondation%20de%20Paix" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+
+      <div class="shop-item">
+        <span class="shop-item-icon">💧</span>
+        <div class="shop-item-name">Eau "Fontaine d'Éden"</div>
+        <div class="shop-item-desc">Eau bénie et consacrée pour boire, se laver ou arroser sa maison. Apporte paix, santé et protection.</div>
+        <div class="shop-item-price">2 500 FCFA</div>
+        <br>
+        <a href="https://wa.me/22996485467?text=Bonjour%2C%20je%20veux%20commander%20l'Eau%20Fontaine%20d'Éden" class="btn-wa btn-sky" style="font-size:12px;padding:10px;" target="_blank">
+          💬 Commander
+        </a>
+      </div>
+    </div>
+
+    <br>
+    <a href="https://wa.me/22995241644?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20voir%20tous%20les%20produits%20spirituels%20disponibles%20et%20les%20prix" class="btn-wa btn-gold" target="_blank">
+      <span class="wa-icon">🛍️</span> Voir Toute la Boutique sur WhatsApp
+    </a>
+  </section>
+
+  <!-- ═══════ SECTION 4 : CURE D'ÂME ═══════ -->
+  <section class="section bg-lime-section" id="cure">
+    <div class="section-title">Programme Cure d'Âme</div>
+    <div class="divider"><span>🌿</span></div>
+    <p class="section-sub">"La plus profonde transformation que tu vivras jamais"</p>
+
+    <div class="cure-section">
+      <div style="background:linear-gradient(135deg,rgba(163,230,53,0.12),rgba(163,230,53,0.05));border-radius:14px;padding:16px;margin-bottom:22px;text-align:center;">
+        <div style="font-size:36px;margin-bottom:8px;">🌱→👑</div>
+        <div style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--lime-soft);margin-bottom:6px;">Programme Complet de 21 Jours</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Un voyage intense de mort et renaissance spirituelle, guidé personnellement par l'Apôtre Ausias NANGBEME</div>
+      </div>
+
+      <div class="cure-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>🔍 Diagnostic Spirituel Profond (Jours 1–3)</h4>
+          <p>Révélation complète de ta situation spirituelle. Identification de toutes les sources de blocage, malédiction, lien et attaque. L'Apôtre reçoit une vision complète de ta vie.</p>
+        </div>
+      </div>
+
+      <div class="cure-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>🌊 Grand Nettoyage Spirituel (Jours 4–7)</h4>
+          <p>Purification totale de ton être intérieur. Destruction des liens ancestraux, pactes sanguins, malédictions de bouche, dons empoisonnés. Tu es lavé de fond en comble.</p>
+        </div>
+      </div>
+
+      <div class="cure-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>⚔️ Délivrance & Libération (Jours 8–14)</h4>
+          <p>Combat spirituel intense pour arracher ta vie des griffes de l'ennemi. Expulsion des esprits de stagnation, de pauvreté, de maladie, d'échec. Rupture définitive des chaînes.</p>
+        </div>
+      </div>
+
+      <div class="cure-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>👑 Restauration & Réactivation (Jours 15–21)</h4>
+          <p>Reconnexion à ta destinée originelle. Activation des dons cachés. Déclaration prophétique sur ta vie. Ouverture des portes fermées. Tu renaîtras différent.</p>
+        </div>
+      </div>
+
+      <div class="cure-results">
+        <h4>✅ Ce que tu vivras après la Cure</h4>
+        <div class="result-item">Paix intérieure profonde et durable</div>
+        <div class="result-item">Déblocage dans les finances et les projets</div>
+        <div class="result-item">Guérison spirituelle et physique visible</div>
+        <div class="result-item">Reconnexion à tes rêves et à ta destinée</div>
+        <div class="result-item">Protection totale de toi et ta famille</div>
+        <div class="result-item">Restauration des relations brisées</div>
+        <div class="result-item">Clarté sur ta mission de vie</div>
+      </div>
+
+      <div style="text-align:center;margin-top:22px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Investissement pour 21 jours de transformation</div>
+        <div style="font-family:'Cinzel Decorative',serif;font-size:24px;color:var(--lime);margin-bottom:16px;">75 000 FCFA</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Paiement possible en 2 fois · Accompagnement WhatsApp quotidien</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20Cure%20d'%C3%82me%20de%2021%20jours.%20Je%20veux%20un%20changement%20total%20dans%20ma%20vie." class="btn-wa btn-lime" target="_blank">
+      <span class="wa-icon">🌿</span> Commencer Ma Cure d'Âme
+    </a>
+  </section>
+
+  <!-- ═══════ SECTION 5 : PAIEMENT ═══════ -->
+  <section class="section" id="paiement">
+    <div class="section-title">Comment Payer</div>
+    <div class="divider"><span>💳</span></div>
+    <p class="section-sub">"Simple, rapide et 100% sécurisé"</p>
+
+    <div class="payment-box">
+      <div class="payment-methods">
+        <div class="payment-method mtn">
+          <span class="payment-logo">📱</span>
+          <div class="payment-name" style="color:#ffd000;">MTN MoMo</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Numéro communiqué sur WhatsApp</div>
+        </div>
+        <div class="payment-method moov">
+          <span class="payment-logo">📲</span>
+          <div class="payment-name" style="color:var(--sky);">Moov Money</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Numéro communiqué sur WhatsApp</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:var(--text);font-weight:700;margin-bottom:10px;">🪜 Comment ça marche :</div>
+      <ol class="payment-steps">
+        <li>Contacte l'Apôtre sur WhatsApp et choisis ton service</li>
+        <li>Reçois le numéro Mobile Money (MTN ou Moov)</li>
+        <li>Effectue le paiement depuis ton téléphone</li>
+        <li>Envoie la capture de confirmation sur WhatsApp</li>
+        <li>L'Apôtre confirme et démarre ta consultation !</li>
+      </ol>
+
+      <div style="margin-top:18px;background:rgba(34,197,94,0.08);border-radius:12px;padding:14px;border:1px solid rgba(34,197,94,0.2);">
+        <div style="font-size:13px;color:#86efac;font-weight:800;margin-bottom:6px;">🔒 Paiement 100% Sécurisé</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;">Aucun risque. L'Apôtre Ausias sert Dieu avec intégrité depuis plus de 15 ans. Des milliers de témoignages parlent pour lui. Tu es entre de bonnes mains.</div>
+      </div>
+    </div>
+
+    <br>
+    <a href="https://wa.me/22995241644?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20payer%20et%20r%C3%A9server%20une%20consultation.%20Pouvez-vous%20m'envoyer%20les%20informations%20de%20paiement%20%3F" class="btn-wa btn-primary" target="_blank">
+      <span class="wa-icon">💬</span> Obtenir les Infos de Paiement
+    </a>
+  </section>
+
+  <!-- ═══════ SECTION 6 : MESSAGES WA ═══════ -->
+  <section class="section">
+    <div class="section-title">Accompagnement WhatsApp</div>
+    <div class="divider"><span>📲</span></div>
+    <p class="section-sub">"Reçois la Parole et l'encouragement chaque jour"</p>
+
+    <div class="messages-section">
+      <div style="font-size:13px;color:var(--lime-soft);font-weight:800;margin-bottom:14px;">🌅 Messages du Matin (exemples)</div>
+
+      <div class="msg-card">
+        <div class="msg-type">🌄 Déclaration du matin</div>
+        <div class="msg-text">"Ce matin, je déclare que aucune arme formée contre moi ne prospèrera. Je suis libéré(e) de tout blocage d'hier. Cette journée appartient à ma victoire."</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-type">🔥 Autorité spirituelle</div>
+        <div class="msg-text">"Je suis de sang royal. Je marche dans l'autorité que Dieu m'a donnée. Aujourd'hui je piétine sur tout le travail de l'ennemi dans ma vie. Amen !"</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-type">💪 Motivation divine</div>
+        <div class="msg-text">"Ne regarde pas les obstacles d'hier. Regarde la porte que Dieu ouvre aujourd'hui. Elle est grande. Elle est pour toi. Lève-toi et marche."</div>
+      </div>
+
+      <div style="font-size:13px;color:var(--sky-glow);font-weight:800;margin:18px 0 14px;">🌙 Messages du Soir (exemples)</div>
+
+      <div class="msg-card">
+        <div class="msg-type">😌 Paix du soir</div>
+        <div class="msg-text">"Que les anges de l'Éternel montent la garde autour de toi cette nuit. Aucun rêve maléfique ne touchera ton sommeil. Tu te réveilleras frais et victorieux."</div>
+      </div>
+
+      <div class="msg-card">
+        <div class="msg-type">🛡️ Protection nocturne</div>
+        <div class="msg-text">"Cette nuit, je couvre ta famille, ta maison et tout ce qui t'appartient par le sang de Jésus. Dors en paix. Ta destinée est protégée."</div>
+      </div>
+    </div>
+
+    <br>
+    <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20je%20veux%20rejoindre%20votre%20liste%20de%20diffusion%20WhatsApp%20pour%20recevoir%20les%20messages%20spirituels%20quotidiens." class="btn-wa btn-sky" target="_blank">
+      <span class="wa-icon">📲</span> Rejoindre la Liste WhatsApp
+    </a>
+  </section>
+
+  <!-- ═══════ SECTION 7 : TÉMOIGNAGES ═══════ -->
+  <section class="section testimonials-section" id="temoignages">
+    <div class="section-title">Ils Ont Été Transformés</div>
+    <div class="divider"><span>🌟</span></div>
+    <p class="section-sub">"33 témoignages de vies qui ont changé pour toujours"</p>
+
+    <!-- TÉMOIGNAGES 1-8 (visibles) -->
+    <div id="testi-visible">
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Fatou Bénédicte A. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Cotonou, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce pour ce que Dieu a fait à travers son serviteur l'Apôtre Ausias. Pendant 8 ans, je n'arrivais pas à tomber enceinte. Mes maris m'avaient abandonnée un par un. J'avais honte d'exister. Après la consultation de délivrance et la cure d'âme, en moins de 4 mois, j'étais enceinte ! Aujourd'hui mon bébé a 6 mois. Gloire à Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Kofi Armand D. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Porto-Novo, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Depuis 2019, mon commerce était à zéro. J'avais des dettes partout. Ma femme voulait partir. J'ai contacté l'Apôtre Ausias en désespoir total. Après la session de révélation, il m'a dit exactement ce qui se passait dans ma famille depuis 3 générations. Ce qu'il a décrit, personne ne pouvait savoir. Suite aux prières, en 2 mois, j'ai décroché un contrat de 12 millions. Mes dettes sont réglées. Ma femme est là. Que Dieu bénisse cet homme de Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Aminata Sènan K. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Parakou, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"J'avais une maladie que les médecins appelaient 'inconnue'. Douleurs dans tout le corps, insomnie totale, perte de poids. J'ai dépensé plus de 3 millions en examens médicaux — rien. L'Apôtre Ausias a prié pour moi et m'a dit : 'C'est un travail de tes ennemis.' Après la délivrance, en 21 jours, toutes les douleurs ont disparu. Mon médecin lui-même était stupéfait. Dieu est grand !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Jean-Marie T. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Abomey-Calavi, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je suis venu rendre témoignage de la puissance de Dieu à travers l'Apôtre Ausias. Mon mariage était au bord de l'abîme. Ma femme avait un autre homme. Je pleurais la nuit. Après la consultation de restauration, en moins de 6 semaines, ma femme est revenue d'elle-même, en larmes, en demandant pardon. Aujourd'hui notre foyer est plus fort que jamais. Merci Apôtre !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Rosine Adjonou M. <span class="testi-flag">🇹🇬</span></div>
+            <div class="testi-location">Lomé, Togo</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je rends gloire à Dieu pour ce miracle. Pendant 6 ans, j'ai échoué à tous les concours. BAC raté 4 fois. Maman pleurait pour moi. Une amie m'a parlé de l'Apôtre Ausias. J'ai fait la consultation et il a révélé un 'verrou' mis sur mes études par jalousie familiale. Après la prière de délivrance, j'ai passé mon BAC cette année — ADMISE avec mention ! Toute ma famille est en joie !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Edem Kodjo F. <span class="testi-flag">🇹🇬</span></div>
+            <div class="testi-location">Kara, Togo</div>
+          </div>
+        </div>
+        <div class="testi-text">"Mon père était mort, nos terres avaient été prises illégalement par des cousins. J'avais tout perdu. L'Apôtre Ausias a intercédé pour moi et m'a dit exactement quels documents chercher et qui approcher. 3 mois après, le tribunal a rendu un verdict en ma faveur. J'ai récupéré les terres de mon père. C'est un véritable miracle judiciaire !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Mariam Ouédraogo S. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Ouagadougou, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Hallelujah ! Je viens rendre grâce. J'avais des cauchemars horribles chaque nuit depuis des années. Je voyais des serpents, des femmes nues qui m'attaquaient. Je me réveillais épuisée. Mon corps était couvert de marques inexpliquées. Après la consultation de délivrance avec l'Apôtre, la première nuit après les prières, j'ai dormi paisiblement pour la première fois en 4 ans. Gloire à Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Souleymane Traoré B. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Bobo-Dioulasso, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je suis un commerçant. En 2022 tout mon stock a brûlé dans un incendie mystérieux. Même la compagnie d'assurance a refusé de payer. J'étais ruiné. J'ai fait la cure d'âme de 21 jours avec l'Apôtre. Au 14e jour, un investisseur m'a contacté sans que je le connaisse. Aujourd'hui j'ai un magasin 3 fois plus grand qu'avant. C'est la main de Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+    </div>
+
+    <!-- TÉMOIGNAGES CACHÉS (9-33) -->
+    <div id="testi-hidden" class="testi-hidden">
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Blandine Compaoré W. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Koudougou, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"L'Apôtre Ausias a changé le cours de ma vie. Mon frère était en prison depuis 3 ans pour un crime qu'il n'avait pas commis. J'ai pleuré des rivières. Après la consultation de révélation, l'Apôtre m'a donné une direction prophétique précise. Suite à cela, un témoin clé a resurgi et mon frère a été libéré ! Cet homme de Dieu entend vraiment le Saint-Esprit !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Hamidou Sawadogo K. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Fada N'Gourma, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce à Dieu et à son serviteur. Ma fille aînée était tombée dans la dépression profonde. Elle refusait de manger, refusait de parler. Les psychiatres ne comprenaient pas. L'Apôtre a discerné un esprit de mort sur elle. Après 3 séances de délivrance, ma fille est revenue à elle-même. Elle rit, elle mange, elle retourne à l'école. Ma famille pleure de joie !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Delphine Kaboré N. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Ouagadougou, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Depuis mon enfance, chaque homme que j'aimais partait. 4 fiançailles rompues. Je pensais que j'étais maudite dans ma féminité. L'Apôtre Ausias a cassé ce qu'il a appelé 'un lien de rejet maternel'. Six mois après la délivrance, j'ai rencontré mon mari. Nous nous marions le mois prochain. Dieu est capable !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Abdoulaye Diallo M. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Dori, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens de passer 10 ans en Europe sans papiers. Je vivais dans la peur constante. J'ai fait appel à l'Apôtre Ausias par WhatsApp. Il a prié pour ma régularisation. 2 mois après, j'ai reçu ma convocation pour les papiers. Aujourd'hui je suis régularisé et je travaille légalement. Dieu a répondu à travers son homme !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Aïssata Koné B. <span class="testi-flag">🇨🇮</span></div>
+            <div class="testi-location">Abidjan, Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je rends grâce à Dieu pour ce qu'Il a fait à travers l'Apôtre Ausias. Mon salon de coiffure perdait de l'argent chaque mois malgré un bon emplacement et de bonnes clientes. L'Apôtre a vu un 'verrou financier' posé par jalousie. Après la prière, le mois suivant a été mon meilleur mois depuis l'ouverture. Dieu brise les blocages !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Kouamé Yves A. <span class="testi-flag">🇨🇮</span></div>
+            <div class="testi-location">Yamoussoukro, Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="testi-text">"Mon témoignage peut paraître incroyable mais c'est la vérité de Dieu. J'avais une hypertension sévère depuis 7 ans. Médicaments tous les jours. L'Apôtre Ausias a prié et déclaré que c'était une 'malédiction de sang maternel'. Après la délivrance complète, mon médecin a réduit mes médicaments de 80%. Ma pression est maintenant normale. Je pleure en écrivant ceci !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Nathalie Gbagbo F. <span class="testi-flag">🇨🇮</span></div>
+            <div class="testi-location">San Pedro, Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="testi-text">"J'avais perdu mon emploi à cause d'une collègue jalouse qui m'avait calomnié auprès de la direction. J'étais humiliée, sans revenus, sans espoir. L'Apôtre a intercédé. Non seulement j'ai retrouvé du travail, mais c'est dans une meilleure entreprise avec un salaire doublé. Dieu retourne toujours les situations !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Ibrahima Coulibaly T. <span class="testi-flag">🇨🇮</span></div>
+            <div class="testi-location">Bouaké, Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="testi-text">"Que Dieu soit loué ! J'avais investi toutes mes économies dans un projet qui a échoué à cause d'associés malhonnêtes. J'étais au fond. J'ai consulté l'Apôtre Ausias qui m'a orienté vers une nouvelle direction. En 6 mois, j'ai lancé un nouveau business qui marche mieux que l'ancien. Dieu restaure au centuple !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Adjoa Mensah-Ekue R. <span class="testi-flag">🇹🇬</span></div>
+            <div class="testi-location">Atakpamé, Togo</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je rends gloire à Dieu pour ce qu'il a fait à travers l'Apôtre Ausias. Ma mère avait un cancer déclaré en phase terminale. Les médecins nous avaient dit de nous préparer. Nous avons contacté l'Apôtre Ausias et demandé ses intercessions. Au prochain bilan 3 mois après, la tumeur avait réduit de 60%. Les médecins eux-mêmes parlaient d'anomalie. Ma mère est vivante et elle marche !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Kossi Agbéko A. <span class="testi-flag">🇹🇬</span></div>
+            <div class="testi-location">Tsévié, Togo</div>
+          </div>
+        </div>
+        <div class="testi-text">"Depuis mon retour du village, je vivais des choses incompréhensibles. Voix la nuit, objets qui bougent, mes enfants tombaient malades en série. J'avais peur dans ma propre maison. L'Apôtre Ausias a fait une prière de purification de ma maison à distance. Cette nuit-là tout a cessé. Le calme est revenu. Je peux enfin vivre en paix chez moi !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Hadja Mariama Touré K. <span class="testi-flag">🇲🇱</span></div>
+            <div class="testi-location">Bamako, Mali</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je suis une femme musulmane mais je sais reconnaître la puissance de Dieu où elle se manifeste. Mon fils était dans la drogue depuis 2 ans. J'avais tout essayé. L'Apôtre Ausias a prié pour lui sans même le rencontrer. En 3 semaines, mon fils a décidé de lui-même de se faire désintoxiquer. Aujourd'hui il est sobre depuis 8 mois. Dieu est Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Modibo Keïta S. <span class="testi-flag">🇲🇱</span></div>
+            <div class="testi-location">Sikasso, Mali</div>
+          </div>
+        </div>
+        <div class="testi-text">"Ma récolte avait été détruite pendant 3 années consécutives par des causes mystérieuses. Mes voisins n'avaient pas ce problème. L'Apôtre a discerné un 'blocage de la terre' posé par un ennemi. Après sa prière sur de l'eau bénie que j'ai répandue sur mes champs, cette année ma récolte était la meilleure de ma vie. Louange à Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Rahila Moussa H. <span class="testi-flag">🇳🇪</span></div>
+            <div class="testi-location">Niamey, Niger</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce pour ce que Dieu a fait. J'avais été abandonnée par mon mari après 12 ans de mariage et 4 enfants. Je n'avais rien, aucun revenu, la honte dans ma famille. Après la consultation de restauration, j'ai trouvé un travail en moins d'un mois, j'ai ouvert mon petit commerce et je subviens aux besoins de mes enfants dignement. Dieu est vraiment mon mari !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Ibrahim Issoufou M. <span class="testi-flag">🇳🇪</span></div>
+            <div class="testi-location">Zinder, Niger</div>
+          </div>
+        </div>
+        <div class="testi-text">"Mon jeune frère était en fugue depuis 18 mois. Nous ne savions pas s'il était vivant. La police n'avait rien trouvé. Après la prière prophétique de l'Apôtre Ausias, il m'a indiqué une ville et un quartier précis. Nous sommes partis et nous avons retrouvé mon frère exactement à l'endroit indiqué. Je n'ai pas de mots pour décrire ce que nous avons ressenti !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Clarisse Nkemdirim-Fokou A. <span class="testi-flag">🇫🇷</span></div>
+            <div class="testi-location">Paris, France</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je vis en France depuis 12 ans. Je croyais avoir laissé derrière moi les problèmes du pays. Mais les attaques m'avaient suivie jusqu'ici. Échecs professionnels, santé fragile, solitude profonde. L'Apôtre Ausias m'a fait comprendre que la distance ne protège pas des attaques spirituelles. Après la délivrance complète par WhatsApp et vidéo, ma vie a littéralement changé de trajectoire. Je suis promue au travail, je me suis réconciliée avec ma famille. Merci Apôtre !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Patrick Zougnon-Gbe D. <span class="testi-flag">🇫🇷</span></div>
+            <div class="testi-location">Lyon, France</div>
+          </div>
+        </div>
+        <div class="testi-text">"J'étais sceptique au début. Je suis ingénieur, rationnel. Mais ma situation était tellement inexplicable que j'ai fini par appeler l'Apôtre. Ce qu'il m'a révélé sur ma famille — des choses qu'aucun étranger ne peut savoir — m'a convaincu immédiatement. Depuis la délivrance, j'ai obtenu le poste que je visais depuis 3 ans, mes projets avancent enfin. Je témoigne avec toute ma conviction."</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Sandrine Bossan-Kpakpo M. <span class="testi-flag">🇫🇷</span></div>
+            <div class="testi-location">Bordeaux, France</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce pour ce que Dieu a accompli à travers l'Apôtre Ausias. Cela fait 5 ans que j'attendais mon titre de séjour. Refus sur refus, peur constante. Après la prière de l'Apôtre, ma demande a été acceptée en moins de 2 mois. Je pleurais depuis tellement longtemps que je ne savais même plus comment pleurer de joie. Dieu est fidèle !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Véronique Edogo-Assomption C. <span class="testi-flag">🇧🇪</span></div>
+            <div class="testi-location">Bruxelles, Belgique</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens de vivre quelque chose que je n'oublierai jamais de ma vie. Mon mari avait une maîtresse depuis 2 ans et voulait divorcer. Je me suis tournée vers l'Apôtre Ausias. Après ses prières de restauration matrimoniale, mon mari m'a envoyé un message à 3h du matin pour me demander pardon. Il a rompu avec l'autre femme. Notre couple renaît de ses cendres. Je témoigne partout !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Emmanuel Tounde-Akpo R. <span class="testi-flag">🇧🇪</span></div>
+            <div class="testi-location">Liège, Belgique</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je travaille dans la restauration en Belgique. Depuis 2 ans, mes économies disparaissaient sans explication. Je mettais de côté et au moment de compter, il manquait toujours. L'Apôtre a diagnostiqué une 'gouffre spirituelle' dans ma vie. Après la délivrance financière, pour la première fois en 2 ans, j'ai pu épargner et acheter ma première voiture. Dieu est vrai !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Grace Mbouda-Ngono T. <span class="testi-flag">🇨🇲</span></div>
+            <div class="testi-location">Douala, Cameroun</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je suis pasteure moi-même mais je vivais une attaque spirituelle que je ne comprenais pas. Mon ministère stagnait, ma famille souffrait, j'avais perdu la joie de servir. L'Apôtre Ausias a prié pour moi avec une profondeur qui m'a touchée. Il a brisé un 'siège spirituel' autour de mon ministère. Aujourd'hui notre église a doublé et ma famille est restaurée. Que Dieu bénisse cet homme !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Romuald Tcha-Ahlan K. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Natitingou, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce à Dieu à travers son serviteur. J'avais un accident de voiture grave il y a 6 mois. Depuis, je boitais et les médecins disaient que je ne marcherais plus normalement. L'Apôtre a prié pour ma guérison pendant 7 jours. Aujourd'hui je marche normalement. Les médecins eux-mêmes ont du mal à expliquer ma récupération totale. Dieu guérit encore !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Chantal Loko-Aïzèhou B. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Ouidah, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Toutes les femmes de ma famille mouraient avant 50 ans. Ma mère, ma grand-mère, mes tantes. J'avais 44 ans et je vivais dans la peur. L'Apôtre Ausias a brisé ce qu'il a appelé une 'malédiction généalogique de mort précoce féminine'. Depuis cette prière, j'ai une paix que je n'avais jamais connue. J'ai maintenant 48 ans et je suis en excellente santé. Dieu a brisé la chaîne !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Félicien Dossou-Togbé A. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Lokossa, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce. Mon fils de 19 ans avait une dépendance aux jeux en ligne et perdait tout. Il avait volé dans la maison. Je ne savais plus quoi faire. L'Apôtre a discerné un 'esprit de ruine' sur lui et a prié. Mon fils a lui-même demandé de l'aide pour arrêter. Cela fait 5 mois, il n'a plus joué. Il cherche maintenant un emploi. Merci Apôtre Ausias !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Akouvi Fiawoo-Mawulolo D. <span class="testi-flag">🇹🇬</span></div>
+            <div class="testi-location">Sokodé, Togo</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je suis enseignante. Malgré mes diplômes, j'étais toujours bloquée dans les avancements de carrière. Des collègues moins qualifiés me dépassaient. L'Apôtre a révélé une jalousie professionnelle avec travail occulte. Après la délivrance, en moins de 3 mois, j'ai reçu une promotion et une mutation dans une meilleure école. Dieu est juste !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Valentin Ouoba-Tiemtoré C. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Manga, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce pour le miracle de mon passeport. Cela faisait 2 ans que j'attendais ce document. Plusieurs voyages repoussés. L'Apôtre Ausias a prié et déclaré que je recevrais mes papiers dans les 3 prochaines semaines. Exactement 19 jours après, j'ai reçu un appel pour récupérer mon passeport. Je ne peux que louer Dieu !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Fatoumata Sylla-Diarra N. <span class="testi-flag">🇲🇱</span></div>
+            <div class="testi-location">Kayes, Mali</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre gloire à Dieu. Ma coépouse me faisait du mal avec des pratiques occultes. Je tombais malade à chaque fête, j'avais des douleurs inexplicables au ventre. Depuis les prières de protection de l'Apôtre Ausias, plus rien ne m'atteint. Je suis entourée d'une protection invisible. Et curieusement, c'est ma coépouse qui tombe malade maintenant. Dieu rend à chacun selon ses œuvres !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Célestin Gansou-Hounkpatin F. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Bohicon, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je rends gloire à Dieu qui m'a sorti du gouffre à travers l'Apôtre Ausias. J'avais commencé à avoir des pensées suicidaires après la faillite de mon entreprise. Je voyais le noir partout. L'Apôtre m'a accueilli avec compassion, a prié pour moi avec ferveur et m'a redirigé. Aujourd'hui je suis guéri intérieurement, j'ai relancé une activité et j'ai retrouvé la joie de vivre. Cet homme m'a sauvé la vie !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Isabelle Coulibaly-Fanny M. <span class="testi-flag">🇨🇮</span></div>
+            <div class="testi-location">Grand-Bassam, Côte d'Ivoire</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je viens rendre grâce. Ma petite boutique ne vendait rien depuis des mois. L'Apôtre a révélé qu'un objet caché à l'intérieur bloquait la prospérité. J'ai cherché et j'ai trouvé quelque chose d'étrange dans un mur. Après avoir enlevé cela et reçu la prière de l'Apôtre, mes ventes ont quadruplé le mois suivant. Ma boutique ne désemplit plus !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👨🏿</div>
+          <div>
+            <div class="testi-name">Adrien Togola-Kouyaté S. <span class="testi-flag">🇧🇫</span></div>
+            <div class="testi-location">Léo, Burkina Faso</div>
+          </div>
+        </div>
+        <div class="testi-text">"J'écris pour témoigner de la bonté de Dieu. Mon fils de 7 ans ne parlait pas encore. Les médecins diagnostiquaient un autisme sévère. Après les prières de l'Apôtre Ausias qui a discerné un 'lien spirituel' sur sa parole, mon fils a prononcé son premier mot 4 semaines après. Aujourd'hui il parle. C'est un miracle que je ne peux pas nier. Que Dieu bénisse l'Apôtre Ausias !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">👩🏿</div>
+          <div>
+            <div class="testi-name">Marie-Louise Agossou-Dako B. <span class="testi-flag">🇧🇯</span></div>
+            <div class="testi-location">Covè, Bénin</div>
+          </div>
+        </div>
+        <div class="testi-text">"Je rends grâce à Dieu tout-puissant. J'avais des pertes de grossesse répétées. 5 fausses couches en 6 ans. Chaque fois c'était un deuil insurmontable. L'Apôtre Ausias a prié et consacré ma matrice au Seigneur. Cette dernière grossesse s'est parfaitement déroulée. Mon fils est né en pleine santé le mois passé. Je n'ai pas de mots assez forts pour exprimer ma gratitude envers Dieu et son serviteur !"</div>
+        <div class="testi-stars">★★★★★</div>
+      </div>
+
+    </div><!-- end testi-hidden -->
+
+    <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreTesti()">
+      ✦ Voir plus de témoignages (25 de plus)
+    </button>
+
+    <br>
+    <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%2C%20j'ai%20lu%20les%20t%C3%A9moignages%20et%20je%20veux%20moi%20aussi%20vivre%20ma%20d%C3%A9livrance.%20Aidez-moi%20s'il%20vous%20pla%C3%AEt." class="btn-wa btn-primary" target="_blank">
+      <span class="wa-icon">💬</span> Je Veux Mon Miracle Aussi !
+    </a>
+  </section>
+
+  <!-- ═══════ CTA FINAL ═══════ -->
+  <section class="section">
+    <div style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(56,189,248,0.06));border:1px solid rgba(56,189,248,0.2);border-radius:24px;padding:28px 22px;text-align:center;">
+      <div style="font-size:36px;margin-bottom:14px;">⚡</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:16px;color:#fff;margin-bottom:12px;line-height:1.4;">Ton Heure de Délivrance a Sonné</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);margin-bottom:20px;line-height:1.7;">
+        "L'ennemi t'a volé assez d'années. Assez d'opportunités. Assez de nuits sans sommeil. Aujourd'hui, Dieu t'offre une porte de sortie. Ne la laisse pas se refermer."
+      </p>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">— Apôtre Ausias NANGBEME</div>
+      <a href="https://wa.me/22996485467?text=Bonjour%20Ap%C3%B4tre%20Ausias%2C%20je%20suis%20pr%C3%AAt(e)%20pour%20ma%20d%C3%A9livrance.%20J'ai%20besoin%20d'une%20consultation%20urgente.%20Voici%20ma%20situation%20%3A%20" class="btn-wa btn-primary" target="_blank">
+        <span class="wa-icon">💬</span> Commencer Ma Délivrance Maintenant
+      </a>
+      <br><br>
+      <a href="https://wa.me/22995241644?text=Bonjour%2C%20je%20veux%20contacter%20l'Ap%C3%B4tre%20Ausias%20pour%20une%20aide%20spirituelle%20urgente." class="btn-wa btn-sky" target="_blank">
+        <span class="wa-icon">📞</span> Deuxième Numéro WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="footer-logo">✦ Apôtre Ausias NANGBEME ✦</div>
+    <div class="footer-slogan">"Là où Dieu envoie, Il guérit. Là où Il parle, Il délivre."</div>
+    <div class="footer-contacts">
+      <a href="https://wa.me/22996485467" target="_blank">📱 +229 96485467</a>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="https://wa.me/22995241644" target="_blank">📱 +229 95241644</a>
+    </div>
+    <div style="margin-top:16px;font-size:11px;color:rgba(148,196,224,0.5);">
+      © Ministère Apôtre Ausias NANGBEME · Tous droits réservés
+    </div>
+  </footer>
+
+</div><!-- end content -->
+
+<script>
+// ═══════════════════════════════════════
+// PARTICLES
+// ═══════════════════════════════════════
+(function(){
+  const container = document.getElementById('particles');
+  const count = 40;
+  for(let i = 0; i < count; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.opacity = Math.random() * 0.6;
+    container.appendChild(p);
+  }
+})();
+
+// ═══════════════════════════════════════
+// SCROLL TO SECTION
+// ═══════════════════════════════════════
+function scrollTo(id){
+  const el = document.querySelector(id);
+  if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ═══════════════════════════════════════
+// ACTIVE NAV TAB
+// ═══════════════════════════════════════
+const tabs = document.querySelectorAll('.nav-tab');
+const sections = ['#accueil','#consultations','#boutique','#cure','#temoignages','#paiement'];
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const id = '#' + entry.target.id;
+      const idx = sections.indexOf(id);
+      if(idx !== -1){
+        tabs.forEach(t => t.classList.remove('active'));
+        tabs[idx] && tabs[idx].classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => {
+  const el = document.querySelector(s);
+  if(el) observer.observe(el);
+});
+
+// ═══════════════════════════════════════
+// LOAD MORE TESTIMONIALS
+// ═══════════════════════════════════════
+function loadMoreTesti(){
+  const hidden = document.getElementById('testi-hidden');
+  const btn = document.getElementById('loadMoreBtn');
+  hidden.style.display = 'block';
+  btn.style.display = 'none';
+  // Animate cards
+  const cards = hidden.querySelectorAll('.testi-card');
+  cards.forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity 0.4s ease ' + (i*0.05) + 's, transform 0.4s ease ' + (i*0.05) + 's';
+    setTimeout(() => {
+      c.style.opacity = '1';
+      c.style.transform = 'translateY(0)';
+    }, 50 + i * 50);
+  });
+}
+
+// ═══════════════════════════════════════
+// BUTTON RIPPLE EFFECT
+// ═══════════════════════════════════════
+document.querySelectorAll('.btn-wa').forEach(btn => {
+  btn.addEventListener('click', function(e){
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    ripple.style.cssText = `
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.3);
+      transform:scale(0);
+      animation:ripple 0.6s linear;
+      left:${e.clientX - rect.left - 10}px;
+      top:${e.clientY - rect.top - 10}px;
+      width:20px;height:20px;
+      pointer-events:none;
+    `;
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+// Add ripple keyframe
+const style = document.createElement('style');
+style.textContent = '@keyframes ripple { to { transform:scale(4); opacity:0; } }';
+document.head.appendChild(style);
+
+// ═══════════════════════════════════════
+// ENTRANCE ANIMATIONS
+// ═══════════════════════════════════════
+const animObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.consult-card, .shop-item, .cure-step, .testi-card, .stat-box, .promise-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  animObserver.observe(el);
+});
+</script>
+</body>
+</html>
